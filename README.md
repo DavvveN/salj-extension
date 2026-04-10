@@ -28,7 +28,7 @@ Visit [console.anthropic.com](https://console.anthropic.com) and create an API k
 1. Open Chrome and navigate to `chrome://extensions`
 2. Enable **Developer mode** (top-right toggle)
 3. Click **Load unpacked**
-4. Select the `gmail-ai-reply/` folder
+4. Select the `salj-extension/` folder
 
 The extension icon will appear in your toolbar.
 
@@ -41,17 +41,9 @@ The extension icon will appear in your toolbar.
 
 Your key is stored in Chrome's local storage, encrypted by Chrome, and never sent anywhere except directly to `api.anthropic.com`.
 
-## Security
-
-**Never commit your API key.**
-
-The `.gitignore` in this repo blocks common patterns (`*.env`, `*API_KEY*`, `*ANTHROPIC*`), but the safest rule is: never type your key in a source file. The extension stores it in `chrome.storage.local` which is sandboxed to this extension only.
-
-The extension uses a strict Content Security Policy — no inline scripts, no external scripts, only connections to `api.anthropic.com`.
-
 ## Rate limiting
 
-The extension enforces a client-side limit of **10 requests per hour**. Timestamps are stored in `chrome.storage.local`. If you hit the limit, the sidebar shows exactly how many minutes remain before the oldest request expires.
+The extension enforces a client-side limit of **100 requests per hour**. Timestamps are stored in `chrome.storage.local`. If you hit the limit, the sidebar shows exactly how many minutes remain before the oldest request expires.
 
 This limit is a safety guard against accidental runaway usage. It does not replace any server-side limits Anthropic applies.
 
@@ -70,16 +62,3 @@ const MODEL = "claude-sonnet-4-6";
 ```
 
 See [Anthropic's model overview](https://docs.anthropic.com/en/docs/about-claude/models) for the latest model IDs and pricing.
-
-## File overview
-
-| File | Purpose |
-|------|---------|
-| `manifest.json` | Extension config, permissions, CSP |
-| `background.js` | Service worker — holds API key, calls Claude API |
-| `content.js` | Runs in Gmail — scrapes thread, inserts reply |
-| `sidebar.html` | Sidebar UI markup |
-| `sidebar.css` | Sidebar styles |
-| `sidebar.js` | Sidebar interaction logic |
-| `rate-limiter.js` | Client-side rate limiting (10 req/hour) |
-| `icons/icon128.png` | Extension icon |
