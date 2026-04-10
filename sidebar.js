@@ -166,10 +166,11 @@ copyBtn.addEventListener("click", () => {
   const text = replyTextarea.value;
   if (!text) return;
   navigator.clipboard.writeText(text).then(() => {
-    const original = copyBtn.textContent;
-    copyBtn.textContent = "Copied!";
+    const label = copyBtn.querySelector(".btn-label");
+    const original = label.textContent;
+    label.textContent = "Copied!";
     setTimeout(() => {
-      copyBtn.textContent = original;
+      label.textContent = original;
     }, 2000);
   });
 });
