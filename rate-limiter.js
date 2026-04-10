@@ -1,5 +1,5 @@
 const RATE_LIMIT_KEY = "request_timestamps";
-const MAX_REQUESTS_PER_HOUR = 10;
+const MAX_REQUESTS_PER_HOUR = 100;
 const ONE_HOUR_MS = 60 * 60 * 1000;
 
 export async function checkRateLimit() {
