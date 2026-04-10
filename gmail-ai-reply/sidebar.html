@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gmail AI Reply Assistant</title>
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1 class="title">Gmail AI Reply</h1>
+        <button class="icon-btn" id="settings-toggle" title="Settings" aria-label="Open settings">⚙</button>
+      </header>
+
+      <section class="settings-section" id="settings-section" hidden>
+        <div class="settings-inner">
+          <label class="label" for="api-key-input">Claude API Key</label>
+          <input
+            type="password"
+            id="api-key-input"
+            class="input"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="btn btn-secondary" id="save-key-btn">Save Key</button>
+          <p class="hint">Your key is stored locally and never shared.</p>
+        </div>
+      </section>
+
+      <section class="main-section">
+        <div class="section-header">
+          <label class="label" for="thread-textarea">📧 Email Thread</label>
+          <button class="text-btn" id="refresh-btn">Refresh</button>
+        </div>
+        <textarea
+          id="thread-textarea"
+          class="textarea thread-textarea"
+          readonly
+          placeholder="Scraping thread…"
+        ></textarea>
+
+        <label class="label" for="context-textarea">Additional Context</label>
+        <textarea
+          id="context-textarea"
+          class="textarea"
+          maxlength="500"
+          placeholder="e.g. Keep it short. Decline politely. Mention I'm OOO next week."
+          rows="3"
+        ></textarea>
+
+        <label class="label" for="tone-select">Tone</label>
+        <select id="tone-select" class="select">
+          <option value="Professional">Professional</option>
+          <option value="Casual">Casual</option>
+          <option value="Firm">Firm</option>
+          <option value="Friendly">Friendly</option>
+        </select>
+
+        <button class="btn btn-primary" id="generate-btn">✨ Generate Reply</button>
+
+        <p class="rate-counter" id="rate-counter">0 / 10 requests used this hour</p>
+      </section>
+
+      <section class="output-section" id="output-section" hidden>
+        <label class="label" for="reply-textarea">Generated Reply</label>
+        <textarea id="reply-textarea" class="textarea reply-textarea" rows="8"></textarea>
+        <div class="output-actions">
+          <button class="btn btn-secondary" id="copy-btn">📋 Copy</button>
+          <button class="btn btn-primary" id="insert-btn">📨 Insert into Gmail</button>
+        </div>
+        <div class="regen-row">
+          <button class="text-btn" id="regenerate-btn">Regenerate</button>
+        </div>
+      </section>
+
+      <div class="status-area" id="status-area" hidden></div>
+    </div>
+
+    <script src="sidebar.js"></script>
+  </body>
+</html>

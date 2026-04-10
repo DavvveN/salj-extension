@@ -1,0 +1,31 @@
+# API keys and secrets
+.env
+*.env
+.env.*
+*.env.*
+config.local.*
+secrets.*
+*api_key*
+*API_KEY*
+*ANTHROPIC*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if tooling is added later)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+build/
+*.zip
